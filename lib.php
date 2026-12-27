@@ -127,7 +127,7 @@ function local_staticguitexts_pluginfile($course, $cm, $context, $filearea, $arg
     array_shift($args); // Remove useless itemid.
     $relativepath = implode('/', $args);
     $fullpath = "/$context->id/local_staticguitexts/$filearea/0/$relativepath";
-    if (!$file = $fs->get_file_by_hash(sha1($fullpath)) || $file->is_directory()) {
+    if ((!$file = $fs->get_file_by_hash(sha1($fullpath))) || $file->is_directory()) {
         return false;
     }
 
