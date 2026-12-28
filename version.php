@@ -18,13 +18,16 @@
  * Version details.
  *
  * @package    local_staticguitexts
- * @category   local
- * @author     Valery Fremaux (valery.fremaux@gmail.com)
- * @copyright  2016 onwards Valery Fremaux (valery.fremaux@gmail.com)
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author     Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright  (C) 2004 onwards Valery Fremaux https://www.activeprolearn.com
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL
  */
 
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 $plugin->version  = 2025010305;   // The (date) version of this plugin.
 $plugin->requires = 2022112801;   // Requires this Moodle version.
@@ -34,5 +37,5 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [401, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0000';
+$plugin->codeincrement = '4.5.0001';
 $plugin->privacy = 'public';
