@@ -22,7 +22,12 @@
  * @copyright  (C) 2004 onwards Valery Fremaux https://www.activeprolearn.com
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once($CFG->libdir.'/formslib.php');
 
