@@ -35,7 +35,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Value edition form
  */
 class ValueEditForm extends moodleform {
-
     /** @var string $key */
     private $key;
 
@@ -102,10 +101,24 @@ class ValueEditForm extends moodleform {
         $defaults->valueformat = FORMAT_HTML;
 
         $drafteditorid = file_get_submitted_draft_itemid('value_editor');
-        $currenttext = file_prepare_draft_area($drafteditorid, $context->id, 'local_staticguitexts', $this->key, 0,
-                                               $this->editoroptions, $defaults->value);
-        $defaults = file_prepare_standard_editor($defaults, 'value', $this->editoroptions, $context,
-                                                 'local_staticguitexts', $this->key, 0);
+        $currenttext = file_prepare_draft_area(
+            $drafteditorid,
+            $context->id,
+            'local_staticguitexts',
+            $this->key,
+            0,
+            $this->editoroptions,
+            $defaults->value
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'value',
+            $this->editoroptions,
+            $context,
+            'local_staticguitexts',
+            $this->key,
+            0
+        );
         $defaults->value = ['text' => $currenttext, 'format' => FORMAT_HTML, 'itemid' => $drafteditorid];
 
         parent::set_data($defaults);

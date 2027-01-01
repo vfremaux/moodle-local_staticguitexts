@@ -49,7 +49,7 @@ $PAGE->set_title("$streditguitexts");
 $PAGE->set_heading("$streditguitexts");
 
 $mform = new ValueEditForm($key, ['fromurl' => $fromurl]);
-$formdata = new StdClass;
+$formdata = new StdClass();
 $formdata->value = @$CFG->$key;
 $formdata->valueformat = FORMAT_HTML;
 $formdata->from = $fromurl;
@@ -57,8 +57,15 @@ $formdata->key = $key;
 
 if ($data = $mform->get_data()) {
     $editor = file_get_submitted_draft_itemid('value');
-    $data->value = file_save_draft_area_files($editor, $coursecontext->id, 'local_staticguitexts',
-                                              $key, 0, $mform->editoroptions, $data->value['text']);
+    $data->value = file_save_draft_area_files(
+        $editor,
+        $coursecontext->id,
+        'local_staticguitexts',
+        $key,
+        0,
+        $mform->editoroptions,
+        $data->value['text']
+    );
     $oldvalue = get_config('local_staticguitexts', $key);
     set_config($key, $data->value);
     add_to_config_log($key, $oldvalue, $data->value, 'moodle');
@@ -70,4 +77,3 @@ if ($data = $mform->get_data()) {
 }
 
 echo $OUTPUT->footer();
-

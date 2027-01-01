@@ -80,7 +80,7 @@ function local_print_static_text($key, $returnurl, $extracapability = false, $re
         $hasclass = 'empty';
     }
     $out .= $OUTPUT->box_start('statictext '.$hasclass);
-    $opt = new StdClass;
+    $opt = new StdClass();
     $opt->para = false;
     $opt->trusted = true;
     $opt->noclean = true;
@@ -94,8 +94,10 @@ function local_print_static_text($key, $returnurl, $extracapability = false, $re
         $extracap = has_capability($extracapability, $syscontext);
     }
 
-    if (has_capability('local/staticguitexts:edit', context_course::instance(SITEID)) ||
-            has_capability('local/staticguitexts:edit', $syscontext) || $extracap) {
+    if (
+        has_capability('local/staticguitexts:edit', context_course::instance(SITEID)) ||
+            has_capability('local/staticguitexts:edit', $syscontext) || $extracap
+    ) {
         $url = urlencode($returnurl);
         $params = ['key' => $key, 'from' => $url, 'extra' => $extracapability];
         $targeturl = new moodle_url('/local/staticguitexts/edit.php', $params);

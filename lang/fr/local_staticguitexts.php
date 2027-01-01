@@ -33,4 +33,3 @@ $string['pluginname'] = 'Textes statiques';
 $string['privacy:metadata'] = 'Le plugin StaticGuiTexts ne contient aucune donnée liée à un utilisateur.';
 $string['staticguitexts:edit'] = 'Edite les textes statiques';
 $string['statickey'] = 'Identifiant de texte statique&nbsp;:&ensp;';
-
